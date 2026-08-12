@@ -1,4 +1,5 @@
 /* Auto-generated INSERT script -- run after schema/*.sql */
+
 USE InvestmentBankingDW;
 GO
 
@@ -42,22 +43,23 @@ VALUES
 (20, N'ADV0020', N'Cynthia', N'Diaz', N'cynthia.diaz@ibfirm.com', '2016-04-19', N'APAC', 1);
 GO
 
+DELETE FROM dim.Exchange
+GO
 -- dim.Exchange: 18 rows
 INSERT INTO dim.Exchange ([surrogate_key], [business_key], [effective_from], [effective_to], [is_current], [version], [mic], [name], [country], [currency_code], [timezone], [status])
 VALUES
-(1, 1, '2024-01-01', '2025-02-04', 0, 1, N'XNYS', N'New York Stock Exchange', N'US', N'USD', N'America/New_York', N'ACTIVE'),
-(2, 1, '2025-02-04', NULL, 1, 2, N'XNYS', N'New York Stock Exchange (Merged Entity)', N'US', N'USD', N'America/New_York', N'ACTIVE'),
+(1, 1, '2025-02-04', NULL, 1, 2, N'XNYS', N'New York Stock Exchange (Merged Entity)', N'US', N'USD', N'America/New_York', N'ACTIVE'),
 (3, 2, '2024-01-01', NULL, 1, 1, N'XNAS', N'NASDAQ', N'US', N'USD', N'America/New_York', N'ACTIVE'),
 (4, 3, '2024-01-01', NULL, 1, 1, N'XLON', N'London Stock Exchange', N'GB', N'GBP', N'Europe/London', N'ACTIVE'),
 (5, 4, '2024-01-01', NULL, 1, 1, N'XPAR', N'Euronext Paris', N'FR', N'EUR', N'Europe/Paris', N'ACTIVE'),
 (6, 5, '2024-01-01', NULL, 1, 1, N'XETR', N'Deutsche Börse Xetra', N'DE', N'EUR', N'Europe/Berlin', N'ACTIVE'),
-(7, 6, '2024-01-01', '2025-02-04', 0, 1, N'XTKS', N'Tokyo Stock Exchange', N'JP', N'JPY', N'Asia/Tokyo', N'ACTIVE'),
+(7, 6, '2024-01-01', '2025-02-04', 0, 1, N'XTKSO', N'Tokyo Stock Exchange', N'JP', N'JPY', N'Asia/Tokyo', N'ACTIVE'),
 (8, 6, '2025-02-04', NULL, 1, 2, N'XTKS', N'Tokyo Stock Exchange (Merged Entity)', N'JP', N'JPY', N'Asia/Tokyo', N'ACTIVE'),
 (9, 7, '2024-01-01', NULL, 1, 1, N'XSWX', N'SIX Swiss Exchange', N'CH', N'CHF', N'Europe/Zurich', N'ACTIVE'),
 (10, 8, '2024-01-01', NULL, 1, 1, N'XBOM', N'Bombay Stock Exchange', N'IN', N'INR', N'Asia/Kolkata', N'ACTIVE'),
 (11, 9, '2024-01-01', NULL, 1, 1, N'XNSE', N'National Stock Exchange of India', N'IN', N'INR', N'Asia/Kolkata', N'ACTIVE'),
 (12, 10, '2024-01-01', NULL, 1, 1, N'XTSE', N'Toronto Stock Exchange', N'CA', N'CAD', N'America/Toronto', N'ACTIVE'),
-(13, 11, '2024-01-01', '2025-02-04', 0, 1, N'XASX', N'Australian Securities Exchange', N'AU', N'AUD', N'Australia/Sydney', N'ACTIVE'),
+(13, 11, '2024-01-01', '2025-02-04', 0, 1, N'XASXO', N'Australian Securities Exchange', N'AU', N'AUD', N'Australia/Sydney', N'ACTIVE'),
 (14, 11, '2025-02-04', NULL, 1, 2, N'XASX', N'Australian Securities Exchange (Merged Entity)', N'AU', N'AUD', N'Australia/Sydney', N'ACTIVE'),
 (15, 12, '2024-01-01', NULL, 1, 1, N'XSES', N'Singapore Exchange', N'SG', N'SGD', N'Asia/Singapore', N'ACTIVE'),
 (16, 13, '2024-01-01', NULL, 1, 1, N'XHKG', N'Hong Kong Stock Exchange', N'HK', N'HKD', N'Asia/Hong_Kong', N'ACTIVE'),

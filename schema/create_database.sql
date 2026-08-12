@@ -2,11 +2,21 @@
     Investment Banking SQL Dataset Generator
     Database + schema bootstrap script (SQL Server / T-SQL)
 */
-IF DB_ID(N'InvestmentBankingDW') IS NULL
+	USE Master
+	GO
+
+IF DB_ID('InvestmentBankingDW') IS NOT NULL
 BEGIN
-    CREATE DATABASE InvestmentBankingDW;
+    ALTER DATABASE InvestmentBankingDW SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+ 
+
+    DROP DATABASE InvestmentBankingDW;
 END
 GO
+
+CREATE DATABASE InvestmentBankingDW;
+GO
+
 
 USE InvestmentBankingDW;
 GO
@@ -17,3 +27,4 @@ IF SCHEMA_ID(N'fact') IS NULL EXEC('CREATE SCHEMA fact');
 GO
 IF SCHEMA_ID(N'rpt') IS NULL EXEC('CREATE SCHEMA rpt');
 GO
+ 

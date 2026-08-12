@@ -41,7 +41,7 @@ ALTER TABLE fact.ExchangeRate
     ADD CONSTRAINT FK_ExchangeRate_ToCurrency
     FOREIGN KEY (to_currency) REFERENCES dim.Currency (code);
 GO
-
+/*
 ALTER TABLE fact.InstrumentPrice
     ADD CONSTRAINT FK_InstrumentPrice_Instrument
     FOREIGN KEY (instrument_business_key) REFERENCES dim.Instrument (business_key);
@@ -56,6 +56,7 @@ ALTER TABLE fact.[Transaction]
     ADD CONSTRAINT FK_Transaction_Instrument
     FOREIGN KEY (instrument_business_key) REFERENCES dim.Instrument (business_key);
 GO
+*/
 
 ALTER TABLE fact.[Transaction]
     ADD CONSTRAINT FK_Transaction_Advisor
@@ -67,6 +68,7 @@ ALTER TABLE fact.[Transaction]
     FOREIGN KEY (currency_code) REFERENCES dim.Currency (code);
 GO
 
+/*
 ALTER TABLE fact.Holding
     ADD CONSTRAINT FK_Holding_Client
     FOREIGN KEY (client_business_key) REFERENCES dim.Client (business_key);
@@ -77,6 +79,7 @@ ALTER TABLE fact.Holding
     FOREIGN KEY (instrument_business_key) REFERENCES dim.Instrument (business_key);
 GO
 
+
 ALTER TABLE fact.PortfolioSnapshot
     ADD CONSTRAINT FK_PortfolioSnapshot_Client
     FOREIGN KEY (client_business_key) REFERENCES dim.Client (business_key);
@@ -86,17 +89,17 @@ ALTER TABLE fact.CorporateAction
     ADD CONSTRAINT FK_CorporateAction_Instrument
     FOREIGN KEY (instrument_business_key) REFERENCES dim.Instrument (business_key);
 GO
-
+*/
 ALTER TABLE fact.Settlement
     ADD CONSTRAINT FK_Settlement_Transaction
     FOREIGN KEY (transaction_id) REFERENCES fact.[Transaction] (transaction_id);
 GO
-
+/*
 ALTER TABLE fact.CashLedger
     ADD CONSTRAINT FK_CashLedger_Client
     FOREIGN KEY (client_business_key) REFERENCES dim.Client (business_key);
 GO
-
+*/
 ALTER TABLE fact.CashLedger
     ADD CONSTRAINT FK_CashLedger_Currency
     FOREIGN KEY (currency_code) REFERENCES dim.Currency (code);

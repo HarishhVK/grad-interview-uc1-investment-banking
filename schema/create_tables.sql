@@ -1,11 +1,3 @@
-/*
-    Investment Banking SQL Dataset Generator
-    Table definitions (SQL Server / T-SQL)
-
-    Column naming intentionally uses snake_case to match the Python
-    dataclasses in core/models.py 1:1, so generated INSERT scripts and
-    CSV/JSON/Parquet exports line up exactly with the physical schema.
-*/
 USE InvestmentBankingDW;
 GO
 
@@ -47,7 +39,7 @@ CREATE TABLE dim.Exchange (
     effective_to    DATE            NULL,
     is_current      BIT             NOT NULL,
     version         INT             NOT NULL,
-    mic             VARCHAR(10)     NOT NULL,
+    mic             VARCHAR(10)     NOT NULL UNIQUE,
     name            NVARCHAR(200)   NOT NULL,
     country         CHAR(2)         NOT NULL,
     currency_code   CHAR(3)         NOT NULL,
@@ -55,6 +47,7 @@ CREATE TABLE dim.Exchange (
     status          VARCHAR(20)     NOT NULL
 );
 GO
+
 
 -- ===========================================================================
 -- DIMENSION: Client (SCD2)
